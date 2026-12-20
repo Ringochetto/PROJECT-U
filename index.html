@@ -4,7 +4,7 @@
 :root{--bg:#0b0c0f;--surface:#14161b;--surface2:#1b1e24;--line:#292d35;--text:#f4f1e9;--muted:#a19f99;--gold:#c9a96e;--gold2:#e1c58f;--green:#91b99a;--red:#cf8980}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#29251d 0%,var(--bg) 42%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}main{max-width:760px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 17px 112px}.top{display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:10px;letter-spacing:2.2px;color:var(--gold);font-weight:700}.brand{font-size:27px;letter-spacing:2px;font-weight:650;margin:7px 0 2px}.date{font-size:12px;color:var(--muted);text-transform:capitalize}.avatar{width:39px;height:39px;border:1px solid #6f5c3c;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:17px}.section{display:none}.section.active{display:block}.hero{padding:27px 0 13px}.hero h1{font-size:29px;line-height:1.13;font-weight:550;margin:7px 0}.hero p{color:var(--muted);line-height:1.5;margin:8px 0}.card{background:linear-gradient(145deg,#191b20,#111317);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 10px 28px #0002}.card.gold{border-color:#5d4c32;background:linear-gradient(145deg,#211e18,#141518)}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px}.cardhead h2,.card h2{font-size:16px;margin:0;font-weight:600}.icon{width:35px;height:35px;border-radius:11px;background:#28241d;color:var(--gold2);display:grid;place-items:center;font-size:17px}.preview{font-size:13px;color:#c0beb8;line-height:1.5;margin:11px 0 0}.meta{font-size:11px;color:var(--muted);margin-top:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{background:#17191e;border:1px solid var(--line);border-radius:15px;padding:14px}.mini strong{display:block;font-size:22px;font-weight:550;margin:6px 0;color:var(--gold2)}.mini span{font-size:10px;letter-spacing:1px;color:var(--muted)}.progress{height:5px;border-radius:10px;background:#30333a;margin:13px 0 5px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#927347,var(--gold2));width:0}.row{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row input{accent-color:var(--gold);width:18px;height:18px}.row label{flex:1;line-height:1.4}.muted{color:var(--muted)}.small{font-size:12px}.tag{display:inline-block;border:1px solid #51432e;border-radius:30px;padding:5px 9px;color:var(--gold2);font-size:10px;letter-spacing:.5px}.btn{border:1px solid #665438;background:#292319;color:var(--gold2);border-radius:11px;padding:11px 14px;font-weight:600;font-size:13px}.btn.primary{background:linear-gradient(135deg,#d9bd88,#ad8953);color:#17130d;border:0}.btn.ghost{background:#1b1e24;border-color:var(--line);color:var(--text)}.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}input,textarea,select{width:100%;background:#0e1014;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;margin:6px 0 12px;font:inherit}textarea{resize:vertical}label{font-size:12px;color:var(--muted)}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tabs{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#101216f5;backdrop-filter:blur(18px);border-top:1px solid #292b30;display:flex;justify-content:space-around;padding:8px 4px calc(9px + env(safe-area-inset-bottom))}.tabs button{flex:1;background:none;border:0;color:#888982;font-size:9px;letter-spacing:.3px;padding:5px 1px}.tabs button .navicon{display:block;font-size:18px;margin-bottom:4px}.tabs button.active{color:var(--gold2)}.fab{position:fixed;z-index:12;right:max(18px,calc((100vw - 720px)/2));bottom:91px;width:54px;height:54px;border-radius:50%;border:1px solid #e1c58f;background:linear-gradient(145deg,#e1c58f,#987345);color:#17130d;font-size:22px;box-shadow:0 6px 25px #c9a96e44}.pill{font-size:10px;color:var(--green)}.divider{height:1px;background:var(--line);margin:14px 0}.quote{font-family:Georgia,serif;font-size:18px;line-height:1.4;color:#e8d8b8}.chatlog{max-height:360px;overflow:auto}.bubble{padding:12px 14px;border-radius:14px;margin:9px 0;line-height:1.45;font-size:13px;white-space:pre-wrap}.bubble.ai{background:#1b1e24;border:1px solid var(--line);margin-right:22px}.bubble.user{background:#30291e;border:1px solid #665438;margin-left:22px}.notice{font-size:11px;color:var(--muted);line-height:1.5}.hide{display:none!important}@media(min-width:650px){main{padding-top:32px}.hero h1{font-size:36px}.fab{bottom:100px}}
 </style></head><body><main>
 <header class="top"><div><div class="eyebrow">PERSONAL PERFORMANCE SYSTEM</div><div class="brand">PROJECT YOU</div><div id="today" class="date"></div></div><div class="avatar">Y</div></header>
-<section id="auth" class="section active"><div class="hero"><div class="eyebrow">TU ESPACIO PRIVADO</div><h1>Accede a PROJECT YOU.</h1><p>Inicia sesión para sincronizar tus objetivos y registros de forma privada entre dispositivos.</p></div><div class="card gold"><h2>Cuenta personal</h2><label>Correo electrónico</label><input id="authEmail" type="email" autocomplete="email" placeholder="tu@email.com"><label>Contraseña</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Mínimo 8 caracteres"><div class="btnrow"><button class="btn primary" onclick="signIn()">Iniciar sesión</button><button class="btn ghost" onclick="signUp()">Crear cuenta</button></div><p id="authStatus" class="notice">La cuenta protegerá tus datos personales. No compartas tu contraseña.</p></div></section>
+<section id="auth" class="section active"><div class="hero"><div class="eyebrow">TU ESPACIO PRIVADO</div><h1>Accede a PROJECT YOU.</h1><p>Inicia sesión para sincronizar tus objetivos y registros de forma privada entre dispositivos.</p></div><div class="card gold"><h2>Cuenta personal</h2><label>Correo electrónico</label><input id="authEmail" type="email" autocomplete="email" placeholder="tu@email.com"><label>Contraseña</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Mínimo 8 caracteres"><div class="btnrow"><button id="loginButton" class="btn primary" type="button">Iniciar sesión</button><button id="signupButton" class="btn ghost" type="button">Crear cuenta</button></div><p id="authStatus" class="notice">La cuenta protegerá tus datos personales. No compartas tu contraseña.</p></div></section>
 <section id="home" class="section">
 <div class="hero"><div class="eyebrow">YOUR LIFE · YOUR DIRECTION</div><h1>Tu centro de control.</h1><p>Una visión clara de lo que está pasando y de lo que merece tu atención.</p></div>
 <div class="card gold"><div class="cardhead"><div><div class="eyebrow">HOY · EJECUCIÓN CON SENTIDO</div><h2 id="dayCount">0 de 4 prioridades completadas</h2></div><span class="tag">DIARIO</span></div><div class="progress"><div class="bar" id="dayBar"></div></div><div class="preview" id="daySummary">Empieza registrando tus prioridades. El descanso también cuenta cuando está planificado.</div></div>
@@ -92,4 +92,47 @@ $('today').textContent=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'nume
 function renderAll(){renderTasks();renderBlocks();renderBody();renderSaving();renderLearning();renderNotes();renderPreviews();$('chatlog').innerHTML='';renderChat()}
 try{const saved=JSON.parse(localStorage.getItem('projectYouAuthSession')||'null');if(saved&&saved.access_token&&saved.user)loadCloud(saved);else{$('auth').classList.add('active');setAccountStatus('Sin sesión iniciada.')}}catch(e){$('auth').classList.add('active');setAuthStatus('Inicia sesión para continuar.')}
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+<script>
+(function(){
+ const URL="https://kikwehxkgqgorzgchjrfi.supabase.co";
+ const KEY="sb_publishable_5rzlBFyqCgEhnbsYbIzAIQ_m3gqe8C1";
+ const status=document.getElementById('authStatus');
+ function say(t){if(status)status.textContent=t}
+ async function send(path,body){
+  const r=await fetch(URL+'/auth/v1/'+path,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.msg||j.message||j.error_description||j.error||('HTTP '+r.status));
+  return j;
+ }
+ async function run(kind){
+  const email=document.getElementById('authEmail').value.trim();
+  const password=document.getElementById('authPassword').value;
+  if(!email||!password){say('Introduce correo y contraseña.');return}
+  if(kind==='signup'&&password.length<8){say('La contraseña debe tener al menos 8 caracteres.');return}
+  say(kind==='signup'?'Botón detectado. Creando cuenta…':'Botón detectado. Iniciando sesión…');
+  try{
+   const result=await send(kind==='signup'?'signup':'token?grant_type=password',{email,password});
+   if(result.access_token&&result.user){
+    localStorage.setItem('projectYouAuthSession',JSON.stringify(result));
+    say('Autenticación correcta. Preparando tu espacio…');
+    location.reload();
+   }else{
+    say('Cuenta creada. Confirma tu correo y después inicia sesión.');
+   }
+  }catch(e){say('Error de Supabase: '+e.message)}
+ }
+ document.addEventListener('DOMContentLoaded',function(){
+  const l=document.getElementById('loginButton'),c=document.getElementById('signupButton');
+  if(l)l.addEventListener('click',()=>run('login'));
+  if(c)c.addEventListener('click',()=>run('signup'));
+  say('Formulario listo. Pulsa Crear cuenta o Iniciar sesión.');
+ });
+ if(document.readyState!=='loading'){
+  const l=document.getElementById('loginButton'),c=document.getElementById('signupButton');
+  if(l)l.addEventListener('click',()=>run('login'));
+  if(c)c.addEventListener('click',()=>run('signup'));
+  say('Formulario listo. Pulsa Crear cuenta o Iniciar sesión.');
+ }
+})();
 </script></body></html>
