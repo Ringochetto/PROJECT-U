@@ -1,0 +1,9 @@
+{
+  "name": "PROJECT YOU 2027",
+  "short_name": "PROJECT YOU",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101318",
+  "theme_color": "#101318",
+  "icons": []
+}
