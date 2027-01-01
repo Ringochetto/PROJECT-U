@@ -10,10 +10,16 @@
 <section><div class="sub">Reflexión</div><label>¿Qué he hecho bien hoy?</label><textarea id="win"></textarea><label>¿Qué debo corregir?</label><textarea id="improve"></textarea><label>Prioridad de mañana</label><textarea id="tomorrow"></textarea><button id="save">Guardar día</button><p class="saved" id="status"></p></section>
 <section><div class="sub">Historial</div><p id="history">Todavía no hay registros guardados.</p><button id="export">Exportar mi historial</button><p class="small">Los datos se guardan en este dispositivo. Exporta una copia periódicamente.</p></section>
 <script>
-const ids=['date','session','sleep','energy','rpe','train','walk','food','focus','read','rest','win','improve','tomorrow'];const $=id=>document.getElementById(id);$('date').value=new Date().toISOString().slice(0,10);let records=JSON.parse(localStorage.getItem('reset2027')||'{}');
-function render(){let keys=Object.keys(records).sort().reverse();$('history').innerHTML=keys.length?keys.map(k=>'• '+k+' — '+(records[k].session||'Registro')).join('<br>'):'Todavía no hay registros guardados.'}
-$('save').onclick=()=>{let d={};ids.forEach(id=>d[id]=$(id).type==='checkbox'?$(id).checked:$(id).value);records[d.date]=d;localStorage.setItem('reset2027',JSON.stringify(records));$('status').textContent='Día guardado correctamente.';render()};
-$('export').onclick=()=>{let blob=new Blob([JSON.stringify(records,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='reset-2027-historial.json';a.click();URL.revokeObjectURL(a.href)};render();
+const $=id=>document.getElementById(id);
+const localDate=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const safeRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}catch(e){return fallback}};
+const ids=['date','session','sleep','energy','rpe','train','walk','food','focus','read','rest','win','improve','tomorrow'];
+$('date').value=localDate();
+let records=safeRead('reset2027',{});
+function renderHistory(){const keys=Object.keys(records).sort().reverse();$('history').innerHTML=keys.length?keys.map(k=>'• '+k+' — '+(records[k].session||'Registro')).join('<br>'):'Todavía no hay registros guardados.'}
+$('save').onclick=()=>{const d={};ids.forEach(id=>d[id]=$(id).type==='checkbox'?$(id).checked:$(id).value);records[d.date]=d;localStorage.setItem('reset2027',JSON.stringify(records));$('status').textContent='Día guardado correctamente.';renderHistory()};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(records,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='reset-2027-historial.json';a.click();URL.revokeObjectURL(a.href)};
+renderHistory();
 const stoicDays=[
 ['No controlas todo lo que sucede; sí puedes trabajar en la respuesta que eliges.','Epicteto · dicotomía del control','Antes de reaccionar, separa el hecho de tu interpretación.'],
 ['Haz lo que depende de ti y deja de gastar energía en gobernar lo demás.','Epicteto · Enquiridión','Elige hoy una preocupación que puedas soltar.'],
@@ -46,16 +52,35 @@ const stoicDays=[
 ['No eres tus pensamientos pasajeros: puedes examinarlos antes de obedecerlos.','Epicteto · inspiración en sus enseñanzas','Deja pasar una idea automática sin convertirla en acción.'],
 ['Haz menos promesas y cumple mejor las que haces.','Estoicismo clásico · reflexión','Elige un compromiso concreto y ciérralo hoy.'],
 ['Recuerda que el día termina: úsalo con intención, no con ansiedad.','Séneca · inspiración en sus Cartas','Al cerrar el día, revisa tus actos sin castigarte.']
-];
-function renderStoic(){const start=new Date(2027,0,1);const now=new Date();const day=Math.max(0,Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/86400000));const q=stoicDays[day%stoicDays.length];$('quote-text').textContent='«'+q[0]+'»';$('quote-source').textContent=q[1]+' · Día '+(day+1);$('quote-reflection').textContent=q[2];}
+]
+function renderStoic(){const start=new Date(2027,0,1),now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());const day=Math.max(0,Math.floor((today-start)/86400000));const q=stoicDays[day%stoicDays.length];$('quote-text').textContent='«'+q[0]+'»';$('quote-source').textContent=q[1]+' · Día '+(day+1);$('quote-reflection').textContent=q[2]}
 renderStoic();
-const dailyTasks=[['morning','RESET morning · 6 minutos','Marcha activa, rotaciones de tronco, cat-cow, pike to cobra, bisagra de cadera, sentadilla profunda, rodillas arriba suave, halo ligero, zancadas alternas, flexiones inclinadas, bird-dog y respiración de caja 4-4-4-4. 30 segundos cada ejercicio.'],['sun','Tomar el sol','Pausa de luz natural; adapta la exposición a la hora, el índice UV y tu piel, sin buscar quemarte.'],['ringo','Paseo con Ringo · 60 minutos','Paseo tranquilo y de calidad con Ringo.'],['solo','Paseo personal · 60 minutos','Dos horas caminando al día: completa aquí tu segundo paseo, sin Ringo. Ritmo predominantemente suave.'],['night','RESET night · 10 minutos','3’ vaciar pensamientos · 3’ anotar pendientes · 2’ recordar algo agradable · 2’ respiración.']];
+const dailyTasks=[
+['morning','RESET MORNING · 6 minutos','12 movimientos de 30 segundos: marcha activa, rotaciones de tronco, cat-cow, pike to cobra, bisagra de cadera, sentadilla profunda asistida, marcha con rodillas arriba, halo ligero, zancadas alternas, flexiones inclinadas, bird-dog y respiración cómoda.'],
+['sun','Luz natural','Pausa breve al aire libre; adapta la exposición al índice UV y evita quemarte.'],
+['ringo','Primer paseo · con Ringo','Paseo cómodo. Progresa gradualmente hacia el objetivo diario.'],
+['solo','Segundo paseo · personal','Completa el segundo bloque si te encuentras bien. El objetivo de hasta 2 horas se alcanza progresivamente, no es una obligación rígida.'],
+['night','RESET NIGHT · 10 minutos','3 min vaciar pensamientos · 3 min anotar pendientes y cuándo revisarlos · 2 min escribir algo que has disfrutado · 2 min respiración tranquila y dejar el teléfono.']
+];
 const planByDate={'2027-01-02':'D','2027-01-03':'E','2027-01-04':'A','2027-01-05':'C','2027-01-06':'B','2027-01-07':'D','2027-01-08':'A','2027-01-09':'C','2027-01-10':'E','2027-01-11':'A','2027-01-12':'C','2027-01-13':'B','2027-01-14':'D','2027-01-15':'A','2027-01-16':'C','2027-01-17':'E','2027-01-18':'A','2027-01-19':'C','2027-01-20':'B','2027-01-21':'D','2027-01-22':'A','2027-01-23':'C','2027-01-24':'E'};
-const workouts={A:['Fuerza completa · 3×10 (plancha 3×30–40 s)','Sentadilla goblet/barra · peso muerto rumano · press banca/mancuernas · remo · plancha.'],B:['Tren superior · 2–3 series','Press inclinado 3×10 · jalón 3×10–12 · remo sentado 2×12 · elevaciones laterales 2×12–15 · curl bíceps 2×12 · tríceps 2×12.'],C:['Circuito general · 2 vueltas','Goblet squat 12 · puente de glúteo 15 · remo con banda 15 · bird-dog 10/lado · dead bug 10/lado · gemelos 15.'],D:['Movilidad, core y recuperación activa · 20–30 min','Sin cargas exigentes. Prioriza movilidad y control; no fuerces si hay fatiga.'],E:['Recuperación física · sin pesas','Paseos tranquilos, movilidad espontánea y descanso.']};
-function drawPlan(){let date=$('date').value||new Date().toISOString().slice(0,10);$('plan-date').textContent='Plan para '+date;let code=planByDate[date];let training=code?workouts[code]:null;$('training-plan').innerHTML=training?'<div class="day-tag">Sesión '+code+'</div><h3>'+training[0]+'</h3><p>'+training[1]+'</p><p class="small">Intensidad orientativa: RPE 5–6 del 2 al 7 y del 22 al 24 de enero; RPE 6–7 del 8 al 21. Mantén 2–3 repeticiones en reserva. Si hay fatiga acumulada, reduce a C o descanso.</p>':'<div class="day-tag">Entrenamiento</div><h3>Sesión aún por programar</h3><p>El calendario disponible cubre del 2 al 24 de enero de 2027. Los bloques diarios y paseos siguen activos.</p>';
-let state=JSON.parse(localStorage.getItem('resetChecklist')||'{}');let done=state[date]||{};$('daily-checklist').innerHTML=dailyTasks.map(([id,title,desc])=>'<label class="routine-check"><input type="checkbox" data-task="'+id+'" '+(done[id]?'checked':'')+'><span><strong>'+title+'</strong><br><span class="small">'+desc+'</span></span></label>').join('')+(training?'<label class="routine-check"><input type="checkbox" data-task="training" '+(done.training?'checked':'')+'><span><strong>Completar entrenamiento '+code+'</strong><br><span class="small">Marca al terminar la sesión propuesta.</span></span></label>':'');
-document.querySelectorAll('[data-task]').forEach(el=>el.addEventListener('change',()=>{let s=JSON.parse(localStorage.getItem('resetChecklist')||'{}');s[date]=s[date]||{};s[date][el.dataset.task]=el.checked;localStorage.setItem('resetChecklist',JSON.stringify(s));progress(date)}));progress(date)}
-function progress(date){let s=JSON.parse(localStorage.getItem('resetChecklist')||'{}')[date]||{};let total=dailyTasks.length+(planByDate[date]?1:0),n=Object.values(s).filter(Boolean).length;$('plan-progress').textContent=n+' de '+total+' bloques completados';}
-$('date').addEventListener('change',drawPlan);drawPlan();
+const workouts={
+A:['Sesión A · Fuerza completa · 40–50 min','Sentadilla goblet/barra 3×8–10 · peso muerto rumano 3×8–10 · press banca/mancuernas 3×8–10 · remo 3×10–12 · plancha 3×30–40 s. Descanso 75–120 s (core 45–60 s).'],
+B:['Sesión B · Tren superior · 35–45 min','Press inclinado mancuernas 3×8–10 · jalón al pecho 3×10–12 · remo sentado 2×10–12 · elevaciones laterales 2×12–15 · curl bíceps 2×10–12 · extensión tríceps 2×10–12. Descanso 60–90 s.'],
+C:['Sesión C · Fuerza ligera y estabilidad · 20–25 min','2 vueltas: sentadilla goblet ligera 12 · puente glúteos 15 · remo banda 15 · bird-dog 10/lado · dead bug 10/lado · gemelos 15. Descansa 30–45 s.'],
+D:['Sesión D · Movilidad y core · 20–30 min','Movilidad suave de columna, caderas, tobillos y hombros; respiración y estabilidad sin cargas exigentes.'],
+E:['Sesión E · Recuperación','Sin fuerza programada. Paseos tranquilos, movilidad espontánea y descanso.']
+};
+function renderPlan(){
+ const date=$('date').value||localDate();$('plan-date').textContent='PLAN DEL '+date;
+ const code=planByDate[date],training=code?workouts[code]:null;
+ $('training-plan').innerHTML=training?'<div class="day-tag">Calendario · sesión '+code+'</div><h3>'+training[0]+'</h3><p>'+training[1]+'</p><p class="small">Calienta 5–8 min. Mantén 2–3 repeticiones en reserva. Adaptación 2–7 ene: RPE 5–6; consolidación 8–17: RPE 6–7; asimilación 18–24: no añadas volumen y termina fresco.</p>':'<div class="day-tag">Calendario</div><h3>Sin sesión de fuerza programada para esta fecha</h3><p>El calendario de este cuaderno cubre del 2 al 24 de enero de 2027. Mantén las anclas diarias y adapta los paseos a cómo te encuentres.</p>';
+ const all=[...dailyTasks,...(training?[['training','Completar entrenamiento '+code,training[0]+' — '+training[1]]]:[])];
+ const saved=safeRead('resetChecklist',{}),done=saved[date]||{};
+ $('daily-checklist').innerHTML=all.map(([id,title,desc])=>'<label class="routine-check"><input type="checkbox" data-task="'+id+'" '+(done[id]?'checked':'')+'><span><strong>'+title+'</strong><br><span class="small">'+desc+'</span></span></label>').join('');
+ document.querySelectorAll('[data-task]').forEach(el=>el.addEventListener('change',()=>{const state=safeRead('resetChecklist',{});state[date]=state[date]||{};state[date][el.dataset.task]=el.checked;localStorage.setItem('resetChecklist',JSON.stringify(state));showProgress(date,all.length)}));
+ showProgress(date,all.length);
+}
+function showProgress(date,total){const s=safeRead('resetChecklist',{})[date]||{};const n=Object.values(s).filter(Boolean).length;$('plan-progress').textContent=n+' de '+total+' bloques completados'}
+$('date').addEventListener('change',renderPlan);renderPlan();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
 </script></body></html>
